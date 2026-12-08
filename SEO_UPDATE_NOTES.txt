@@ -1,0 +1,7 @@
+SEO update
+- Added a descriptive page title and meta description.
+- Added robots/googlebot directives, canonical URL, theme color, author, and keywords.
+- Added Open Graph and X/Twitter preview metadata.
+- Added Schema.org WebSite JSON-LD structured data.
+- Phoenix Crow continues to use a direct PNG image URL (648x1024, transparent background); source listing: https://www.pngaaa.com/detail/105849
+- Updated the app.js cache version.

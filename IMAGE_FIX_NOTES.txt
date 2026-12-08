@@ -1,0 +1,7 @@
+Image URL correction
+- MOTHRA EVE: restored the original PNG asset URL (skin ID 29000825); removed the WebP URL.
+- PHOENIX CROW: changed to a direct PNG image URL (648x1024) from pngaaa.com.
+
+- PHOENIX CROW: switched to the direct .png image URL from NicePNG (647x1023 transparent PNG).
+
+- THUNDER FROGS, REY, RUBY: corrected broken model URLs to verified BrawlHub portrait image URLs.

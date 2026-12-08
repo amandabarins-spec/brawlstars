@@ -1,0 +1,26 @@
+Brawl Stars skin image references used by app.js
+
+The four featured New Skins use the BSInfo CDN with verified in-game skin asset IDs:
+- Godzilla Buzz: 29000824
+- Black Godzilla Buzz: 29000870
+- Mothra Eve: 29000825
+- Phoenix Crow: 29000049
+
+Image URL pattern: https://cdn.bsinfox.com/brawlers/skins/{asset-id}.png
+The other catalog assets and existing local box images are preserved.
+
+Updated image sources (2026-12):
+- Godzilla Buzz: Wikizilla original file redirect (766 x 670 PNG).
+- Mothra Eve: BSInfo original game asset, WebP format (asset 29000825).
+- Phoenix Crow: NicePNG transparent PNG (647 x 1023).
+
+PHOENIX CROW image update:
+- Replaced the externally hosted image with a local PNG file at images/phoenix-crow.png.
+- The screenshot's checkerboard background was removed to create actual alpha transparency; the clipped gem/price badge was excluded.
+- The image is stored at 650x920 for the product card.
+
+
+Full-body Brawler model artwork (latest Brawler cards)
+The 10 latest Brawler cards use Brawlify CDN full-body default-skin model showcases, not small portrait thumbnails.
+Source: https://github.com/Brawlify/CDN (brawlers/model; full-body showcase assets).
+Asset IDs: Bolt 16000106, Najia 16000103, Damian 16000104, Thunder Frogs 16000111, Rey 16000112, Ruby 16000113, Glowy 16000101, Pierce 16000099, Gigi 16000100, Ziggy 16000098.

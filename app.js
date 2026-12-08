@@ -104,8 +104,113 @@ function getFallbackSVG(type) {
   </svg>`;
 }
 
+// Four featured skins, shown once in the Brawlers category and rendered as skins.
+const NEW_SKINS = [
+    {
+        id: 'godzilla-buzz', name: 'GODZILLA BUZZ', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://wikizilla.org/wiki/Special:Redirect/file/Buzz_Skin-Godzilla.png',
+        description: 'Godzilla Buzz — the Godzilla collaboration skin for Buzz.'
+    },
+    {
+        id: 'black-godzilla-buzz', name: 'BLACK GODZILLA BUZZ', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://cdn.bsinfox.com/brawlers/skins/29000870.png',
+        description: 'Black Godzilla Buzz — the dark Godzilla Buzz variant.'
+    },
+    {
+        id: 'mothra-eve', name: 'MOTHRA EVE', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://cdn.bsinfox.com/brawlers/skins/29000825.png',
+        description: 'Mothra Eve — the Mothra-themed Eve skin.'
+    },
+    {
+        id: 'phoenix-crow', name: 'PHOENIX CROW', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'images/phoenix-crow.png', // Local PNG with real alpha transparency
+        description: 'Phoenix Crow — a fiery legendary Crow skin.'
+    }
+];
+
 // 2. Brawl Stars Free Rewards Catalog (All $0.00 FREE)
-const PRODUCTS = [{
+const PRODUCTS = [
+    // Requested Brawlidays skins — placed first in the Brawlers category.
+    {
+        id: 'santa-squeak', name: 'SANTA SQUEAK', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/lot-xq/BSInfo-CDN/main/brawlers/skins/29001891.png',
+        description: 'Santa Squeak — a festive Squeak skin from Brawlidays.'
+    },
+    {
+        id: 'nutcracker-draco', name: 'NUTCRACKER DRACO', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/lot-xq/BSInfo-CDN/main/brawlers/skins/29001894.png',
+        description: 'Nutcracker Draco — a festive Draco skin from Brawlidays.'
+    },
+    {
+        id: 'snowball-bolt', name: 'SNOWBALL BOLT', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/lot-xq/BSInfo-CDN/main/brawlers/skins/29001897.png',
+        description: 'Snowball Bolt — a winter-themed Bolt skin.'
+    },
+    {
+        id: 'delivery-elf-jessie', name: 'DELIVERY ELF JESSIE', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/lot-xq/BSInfo-CDN/main/brawlers/skins/29001901.png',
+        description: 'Delivery Elf Jessie — a festive Jessie skin from Brawlidays.'
+    },
+    // Added skins — kept in the Brawlers category and rendered with the skin card type.
+    {
+        id: 'nightbringer-edgar', name: 'NIGHTBRINGER EDGAR', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/Derek4aty1/brawlstars-explorer/main/public/images/skins/edgar-nightbringer.webp',
+        description: 'Nightbringer Edgar — an angel-themed Edgar skin from Brawl Stars.'
+    },
+    {
+        id: 'demon-mortis', name: 'DEMON MORTIS', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/Derek4aty1/brawlstars-explorer/main/public/images/skins/mortis-demon.png',
+        description: 'Demon Mortis — a demon-themed Mortis skin from Brawl Stars.'
+    },
+    {
+        id: 'lightbearer-edgar', name: 'LIGHTBEARER EDGAR', category: 'Brawlers', rarity: 'legendary',
+        gems: 50, price: 0, oldPrice: 19.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/Derek4aty1/brawlstars-explorer/main/public/images/skins/edgar-lightbearer.webp',
+        description: 'Lightbearer Edgar — an angel-themed Edgar skin from Brawl Stars.'
+    },
+    {
+        id: 'ghost-squeak', name: 'GHOST SQUEAK', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/Derek4aty1/brawlstars-explorer/main/public/images/skins/squeak-ghost.webp',
+        description: 'Ghost Squeak — a ghost-themed Squeak skin.'
+    },
+    {
+        id: 'gargoyle-rt', name: 'GARGOYLE R-T', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://raw.githubusercontent.com/Derek4aty1/brawlstars-explorer/main/public/images/skins/r-t-gargoyle.png',
+        description: 'Gargoyle R-T — a gargoyle-inspired R-T skin.'
+    },
+    {
+        id: 'shark-leon', name: 'SHARK LEON', category: 'Brawlers', rarity: 'epic',
+        gems: 30, price: 0, oldPrice: 8.99, stock: 'Unlimited', badge: 'NEW', type: 'skin', rating: '5.0',
+        image: 'https://www.kindpng.com/picc/m/41-412262_leon-tiburon-shark-brawl-stars-png-brawl-stars.png',
+        description: 'Shark Leon — Leon wearing his shark-themed hoodie skin.'
+    },
+    // Paid box products are also registered here so they appear in the Boxes filter
+    // and their existing featured-card buttons can find their product IDs.
+    {
+        id: 'ruby-and-rey-box', name: 'RUBY & REY BOX', category: 'Boxes', rarity: 'epic',
+        gems: 29, price: 0, oldPrice: 4.99, stock: 'Unlimited', badge: 'NEW', type: 'box', rating: '5.0',
+        image: 'images/Ruby_and_Rey_Box.webp',
+        description: 'Ruby & Rey Box — a special paid box containing themed rewards.'
+    },
+    {
+        id: 'thunder-frogs-box', name: 'THUNDER FROGS BOX', category: 'Boxes', rarity: 'epic',
+        gems: 49, price: 0, oldPrice: 7.99, stock: 'Unlimited', badge: 'NEW', type: 'box', rating: '5.0',
+        image: 'images/Thunder_Frogs_Box.webp',
+        description: 'Thunder Frogs Box — a special paid box containing Thunder Frogs rewards.'
+    },
+    {
         id: 'x5-coffin-box',
         name: 'X5 COFFIN BOX',
         category: 'Boxes',
@@ -264,6 +369,67 @@ const PRODUCTS = [{
         image: 'images/wendy.webp',
         description: 'A fresh new brawler joining the arena with unique abilities and style.'
     },
+    // Latest missing Brawlers — added without changing the existing catalog or layout.
+    {
+        id: 'bolt-brawler', name: 'BOLT BRAWLER', category: 'Brawlers', rarity: 'epic',
+        gems: 55, price: 0, oldPrice: 15.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000106.png',
+        description: 'Bolt — Epic Brawler. Official character portrait.'
+    },
+    {
+        id: 'najia-brawler', name: 'NAJIA BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000103.png',
+        description: 'Najia — Mythic Brawler. Official character portrait.'
+    },
+    {
+        id: 'damian-brawler', name: 'DAMIAN BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000104.png',
+        description: 'Damian — Mythic Tank Brawler. Official character portrait.'
+    },
+    {
+        id: 'thunder-frogs-brawler', name: 'THUNDER FROGS BRAWLER', category: 'Brawlers', rarity: 'legendary',
+        gems: 99, price: 0, oldPrice: 29.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'images/Thunder_Frogs_Skin-Default.webp',
+        description: 'Thunder Frogs — Legendary Artillery Brawler featuring Zap, Zee and Volt.'
+    },
+    {
+        id: 'rey-brawler', name: 'REY BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'images/Rey_Skin-Default.webp',
+        description: 'Rey — Mythic Marksman Brawler. Official character portrait.'
+    },
+    {
+        id: 'ruby-brawler', name: 'RUBY BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'images/Ruby_Skin-Default.webp',
+        description: 'Ruby — Mythic Damage Dealer Brawler. Official character portrait.'
+    },
+    {
+        id: 'glowy-brawler', name: 'GLOWY BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000101.png',
+        description: 'Glowy — Mythic Brawler. Official character portrait.'
+    },
+    {
+        id: 'pierce-brawler', name: 'PIERCE BRAWLER', category: 'Brawlers', rarity: 'legendary',
+        gems: 99, price: 0, oldPrice: 29.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000099.png',
+        description: 'Pierce — Legendary Brawler. Official character portrait.'
+    },
+    {
+        id: 'gigi-brawler', name: 'GIGI BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000100.png',
+        description: 'Gigi — Mythic Brawler. Official character portrait.'
+    },
+    {
+        id: 'ziggy-brawler', name: 'ZIGGY BRAWLER', category: 'Brawlers', rarity: 'mythic',
+        gems: 66, price: 0, oldPrice: 22.99, stock: 'Unlimited', badge: 'NEW', type: 'brawler', rating: '5.0',
+        image: 'https://cdn.brawlify.com/brawlers/model/16000098.png',
+        description: 'Ziggy — Mythic Brawler. Official character portrait.'
+    },
     {
         id: 'nori-box',
         name: 'NORI BOX',
@@ -403,7 +569,7 @@ const PRODUCTS = [{
     {
         id: 'nori-skin-nano',
         name: 'NORI SKIN NANO',
-        category: 'Skins',
+        category: 'Brawlers',
         rarity: 'epic',
         gems: 30,
         price: 0,
@@ -415,6 +581,21 @@ const PRODUCTS = [{
         image: 'images/Nori-Skin-Nano.webp',
         description: 'A special Nano version of the Nori skin.'
     },
+];
+
+// Display order: the three requested boxes first, then remaining boxes,
+// followed by skins and the rest of the existing catalog.
+const FEATURED_BOX_ORDER = ['ruby-and-rey-box', 'thunder-frogs-box', 'x5-coffin-box'];
+const BOX_PRODUCTS = PRODUCTS.filter(p => p.category === 'Boxes');
+const FIRST_BOXES = FEATURED_BOX_ORDER
+    .map(id => BOX_PRODUCTS.find(p => p.id === id))
+    .filter(Boolean);
+const OTHER_BOXES = BOX_PRODUCTS.filter(p => !FEATURED_BOX_ORDER.includes(p.id));
+const ALL_PRODUCTS = [
+    ...FIRST_BOXES,
+    ...OTHER_BOXES,
+    ...NEW_SKINS,
+    ...PRODUCTS.filter(p => p.category !== 'Boxes')
 ];
 
 // 3. App State
@@ -501,14 +682,16 @@ function closeGemsModal() {
 }
 
 function claimItemById(productId) {
-    const product = PRODUCTS.find(p => p.id === productId);
+    const product = ALL_PRODUCTS.find(p => p.id === productId);
     if (product) openClaimFlow(product);
 }
 
 // 4. Product Image Renderer with fallback
 function getProductImageHTML(item, extraClass = "max-w-full max-h-full object-contain") {
+    const noReferrer = ['thunder-frogs-brawler', 'ruby-brawler', 'rey-brawler'].includes(item.id)
+        ? 'referrerpolicy="no-referrer"' : '';
     return `
-    <img src="${item.image}" alt="${item.name}" class="${extraClass}" 
+    <img src="${item.image}" alt="${item.name}" class="${extraClass}" ${noReferrer}
          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
     <div style="display:none;" class="w-full h-full flex items-center justify-center">
       ${getFallbackSVG(item.type)}
@@ -517,15 +700,25 @@ function getProductImageHTML(item, extraClass = "max-w-full max-h-full object-co
 }
 
 // 5. Catalog Renderer (Grid / List)
+
+
 function renderCatalog() {
     const container = document.getElementById('productsGrid');
     if (!container) return;
 
-    const filtered = PRODUCTS.filter(p => {
+    const filtered = ALL_PRODUCTS.filter(p => {
         const matchesCat = activeCategory === 'all' || p.category.toLowerCase() === activeCategory.toLowerCase();
+        // Search results should show only Boxes, Brawlers and Skins.
+        // Hide Starr Drops and Eggs from search results.
+        const searchCategory = (p.category || '').toLowerCase();
+        const searchType = (p.type || '').toLowerCase();
+        const isExcludedFromSearch = searchCategory === 'drops' ||
+            searchCategory === 'eggs' || searchType === 'drop' || searchType === 'egg';
         const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             p.description.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCat && matchesSearch;
+        // Drops remain visible in their category; exclude them only from text-search results.
+        const allowedForSearch = !searchQuery.trim() || !isExcludedFromSearch;
+        return matchesCat && matchesSearch && allowedForSearch;
     });
 
     if (filtered.length === 0) {
@@ -559,9 +752,12 @@ function renderGridCard(item) {
     <div class="product-card bg-white rounded-3xl p-3 sm:p-5 border border-sky-100 shadow-lg flex flex-col justify-between relative group hover:border-sky-300">
       <!-- Badges -->
       <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3 z-10">
-        <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200 truncate">
-          ${item.category}
-        </span>
+        <div class="flex items-center gap-1 min-w-0">
+          <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200 truncate">
+            ${item.category}
+          </span>
+          ${item.type === 'skin' ? '<span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">SKIN</span>' : ''}
+        </div>
         ${item.badge ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500 text-white border-2 border-amber-300 shadow-lg animate-pulse z-10">${item.badge}</span>` : ''}
       </div>
 
@@ -615,9 +811,12 @@ function renderListCard(item) {
       <!-- Details -->
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2 mb-1.5">
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200">
-            ${item.category}
-          </span>
+          <div class="flex items-center gap-1">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200">
+              ${item.category}
+            </span>
+            ${item.type === 'skin' ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">SKIN</span>' : ''}
+          </div>
         </div>
 
         <h3 onclick="openProductModal('${item.id}')" class="cursor-pointer text-sm sm:text-base font-bold text-gray-900 mb-1 hover:text-sky-500 transition line-clamp-1">
@@ -656,7 +855,7 @@ function setViewMode(mode) {
 
 // 7. Product Modal
 function openProductModal(productId) {
-    const item = PRODUCTS.find(p => p.id === productId);
+    const item = ALL_PRODUCTS.find(p => p.id === productId);
     if (!item) return;
     currentModalItem = item;
 
@@ -1330,7 +1529,7 @@ function renderGiftItems() {
     if (!grid) return;
 
     const currentBalance = getUserGems();
-    const claimable = PRODUCTS.filter(p => getCreditsCost(p) <= currentBalance && !giftClaimables.includes(p.id));
+    const claimable = ALL_PRODUCTS.filter(p => getCreditsCost(p) <= currentBalance && !giftClaimables.includes(p.id));
 
     if (countEl) countEl.textContent = `${claimable.length} items`;
 
@@ -1374,7 +1573,7 @@ function renderGiftItems() {
 }
 
 function claimGiftItem(productId) {
-    const item = PRODUCTS.find(p => p.id === productId);
+    const item = ALL_PRODUCTS.find(p => p.id === productId);
     if (!item) return;
 
     closeGiftModal();
